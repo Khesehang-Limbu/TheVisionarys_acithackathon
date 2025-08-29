@@ -41,10 +41,16 @@ INSTALLED_APPS = [
     "allauth",
     "allauth.account",
     "django_ckeditor_5",
+    "rosetta",
+    "parler",
+    "multiselectfield",
+    "crispy_forms",
+    "crispy_bootstrap5",
 
     # Local Apps
     "apps.pages",
-    "apps.users"
+    "apps.users",
+    "apps.common"
 ]
 
 MIDDLEWARE = [
@@ -58,6 +64,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 
     "allauth.account.middleware.AccountMiddleware",
+    "apps.users.middlewares.AssessmentCheckMiddleware",
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -138,6 +145,8 @@ LOCALE_PATHS = [
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = "static/"
+STATIC_ROOT = "staticfiles"
+
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
@@ -183,8 +192,8 @@ CKEDITOR_5_FILE_STORAGE = "path_to_storage.CustomStorage"  # optional
 CKEDITOR_5_CONFIGS = {
     'default': {
         'toolbar': {
-            'items': ['heading', '|', 'bold', 'italic', 'link',
-                      'bulletedList', 'numberedList', 'blockQuote', 'imageUpload', ],
+            'items': ['heading', '|', 'bold', 'italic', 'underline', 'link',
+                      'bulletedList', 'numberedList', 'blockQuote', 'imageUpload',],
         }
 
     },
@@ -250,12 +259,31 @@ CKEDITOR_5_CONFIGS = {
 CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"
 
 # Django Allauth
-LOGIN_REDIRECT_URL = 'pages:home'
+LOGIN_REDIRECT_URL = 'pages:dashboard'
 LOGOUT_REDIRECT_URL = 'pages:home'
 SITE_ID = 1
 
-ACCOUNT_FORMS = {'signup': 'apps.users.forms.UserSignupForm'}
+ACCOUNT_FORMS = {
+    'signup': 'apps.users.forms.UserSignupForm',
+    'login': 'apps.users.forms.UserLoginForm',
+}
 ACCOUNT_LOGIN_METHODS = {"email"}
+
+# Parler
+PARLER_LANGUAGES = {
+    None: (
+        {'code': 'en',}, # English
+        {'code': 'np',}, # Nepali
+    ),
+    'default': {
+        'fallbacks': ['en'],
+        'hide_untranslated': False,
+    }
+}
+
+# Crsipy Forms
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 try:
     from .local import *  # noqa

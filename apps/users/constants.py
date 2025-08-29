@@ -23,3 +23,9 @@ class TeachingToolsEnum(TextChoices):
     KAHOOT = "KAHOOT", _("Kahoot")
     TURNITIN = "TURNITIN", _("Turnitin")
     GRAMMARLY = "GRAMMARLY", _("Grammarly")
+
+
+class TeacherProficiencyLevelDescriptionEnum(TextChoices):
+    BEGINNER = "beginner", """I have a description of a software proficiency level. I want to extract **only the relevant keywords** that indicate the skill level beginner. Ignore all extra text, explanations, or examples. Output the keywords as a **Python list of strings**. Only include words or short phrases that describe the skill level. Description: "Hello, I'm a beginner in using softwares that are used in schools and colleges. I want to find tutorial content that matches my skill level." Respond only with the Python list."""
+    INTERMEDIATE = "intermediate", """I have a description of a software proficiency level. I want to extract **only the relevant keywords** that indicate the skill level intermediate. Ignore all extra text, explanations, or examples. Output the keywords as a **Python list of strings**. Only include words or short phrases that describe the skill level. Description: "Hello, I'm a beginner in using softwares that are used in schools and colleges. I want to find tutorial content that matches my skill level." Respond only with the Python list."""
+    ADVANCED = "advanced", """I have a description of a software proficiency level. I want to extract **only the relevant keywords** that indicate the skill level advanced. Ignore all extra text, explanations, or examples. Output the keywords as a **Python list of strings**. Only include words or short phrases that describe the skill level. Description: "Hello, I'm a beginner in using softwares that are used in schools and colleges. I want to find tutorial content that matches my skill level." Respond only with the Python list."""

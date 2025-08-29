@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Guruverse - Dashboard{% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <aside class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse min-vh-100 shadow-sm">
+                <div class="position-sticky p-3">
+                    <!-- Profile -->
+                    <div class="text-center mb-4">
+                        {% if user.profile_picture %}
+                            <img src="{{ user.profile_picture.url }}" class="rounded-circle mb-2" style="width: 50px"
+                                 alt="Profile Picture">
+                        {% else %}
+                            <i class="bi bi-person-circle" style="font-size: 2.5rem"></i>
+                        {% endif %}
+                        <p class="fw-bold mb-0">{{ user.full_name }}</p>
+                    </div>
+
+                    <!-- Nav links -->
+                    <nav class="nav flex-column mb-4">
+                        <a class="nav-link active" aria-current="page" href="#">🏠 Home</a>
+                        <a class="nav-link" href="#">🤖 Get help with AI</a>
+                        <a class="nav-link" href="#">💬 Forum</a>
+                    </nav>
+
+                    <!-- Apps -->
+                    <div>
+                        <h6 class="fw-bold">For You:</h6>
+                        <div class="d-grid gap-2">
+                            {% for tool in technologies %}
+                                <a href="?queried_tool={{ tool }}" class="btn btn-outline-primary btn-sm {% if request.GET.queried_tool == tool %}btn-primary text-white{% endif %}">
+                                    {{ tool }}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main content -->
+            <div class="col-md-9 col-lg-8 px-md-4 py-4 flex-grow-1">
+                <!-- Header / Search -->
+                <header class="d-flex justify-content-between align-items-center mb-4">
+                    <input type="text" class="form-control w-50" placeholder="🔍 Explore">
+                </header>
+
+                <!-- Welcome Section -->
+                <section class="bg-primary text-white rounded p-4 mb-4 shadow-sm">
+                    <h1 class="h3">Welcome aboard!</h1>
+                    <p class="mb-0">
+                        We are thrilled to have you here!<br>
+                        According to your answers, here’s what we think will help you!
+                    </p>
+                </section>
+
+                <!-- Most Relevant Section -->
+                <section>
+                    <h2 class="h5 mb-4">Most Relevant!</h2>
+
+                    <!-- Apps -->
+                    <div class="mb-4">
+                        <h6 class="text-muted">Apps you currently use</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for tool in technologies %}
+                                <span class="badge rounded-pill bg-primary px-3 py-2">
+                                  {{ tool }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Recommended Videos -->
+                    <div class="row">
+                        <div class="col-9">
+                            <h6 class="mb-3">Recommended Videos</h6>
+                            <div class="row gy-4 gx-4">
+                                {% for video in videos %}
+                                    <div class="col-12 col-md-6 col-lg-4">
+                                        <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+                                            <div class="ratio ratio-16x9">
+                                                <iframe
+                                                        src="https://www.youtube.com/embed/{{ video.url|slice:'-11:' }}"
+                                                        title="YouTube video"
+                                                        class="rounded-top"
+                                                        allowfullscreen>
+                                                </iframe>
+                                            </div>
+                                            <div class="card-body text-center">
+                                                <p class="card-text small mb-0 text-muted">
+                                                    {{ video.title }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Blogs Section -->
+                        <aside class="col-lg-3 bg-white border-start px-3 py-4 shadow-sm">
+                            <h6 class="fw-bold mb-3">Related Blogs</h6>
+                            <div class="list-group list-group-flush">
+                                {% for blog in blogs %}
+                                    <a href="{{ blog.link }}" target="_blank"
+                                       class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-semibold text-dark">{{ blog.title }}</span>
+                                            <small class="text-muted">{{ blog.snippet|truncatechars:80 }}</small>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,94 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-28 17:25+0545\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: apps/users/constants.py:5
+msgid "Primary"
+msgstr "प्राथमिक"
+
+msgid "Lower Secondary"
+msgstr "माध्यमिक (निचल्लो तह)"
+
+msgid "Secondary"
+msgstr "माध्यमिक"
+
+msgid "Higher Secondary"
+msgstr "उच्च माध्यमिक"
+
+msgid "Microsoft PowerPoint"
+msgstr "माइक्रोसफ्ट पावरपोइन्ट"
+
+msgid "Google Slides"
+msgstr "गुगल स्लाइड्स"
+
+msgid "Microsoft Word"
+msgstr "माइक्रोसफ्ट वर्ड"
+
+msgid "Google Docs"
+msgstr "गुगल डक्स"
+
+msgid "Microsoft Excel"
+msgstr "माइक्रोसफ्ट एक्सेल"
+
+msgid "Google Sheets"
+msgstr "गुगल शीट्स"
+
+msgid "Google Classroom"
+msgstr "गुगल क्लासरुम"
+
+msgid "Microsoft Teams"
+msgstr "माइक्रोसफ्ट टीम्स"
+
+msgid "Zoom"
+msgstr "जूम"
+
+msgid "Google Meet"
+msgstr "गुगल मिट"
+
+msgid "Google Forms"
+msgstr "गुगल फर्म्स"
+
+msgid "Kahoot"
+msgstr "काहूट"
+
+msgid "Turnitin"
+msgstr "टर्निटिन"
+
+msgid "Grammarly"
+msgstr "ग्रामरली"
+
+msgid "Phone Number"
+msgstr "फोन नम्बर"
+
+msgid "Profile Picture"
+msgstr "प्रोफाइल तस्बिर"
+
+msgid "Institution"
+msgstr "संस्थान"
+
+msgid "Teaching Level"
+msgstr "शिक्षण स्तर"
+
+msgid "Technologies Used"
+msgstr "प्रयोग गरिएका प्रविधिहरू"
+
+msgid "English"
+msgstr "अंग्रेजी"
+
+msgid "Nepali"
+msgstr "नेपाली"
